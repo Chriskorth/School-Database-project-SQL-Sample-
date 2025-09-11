@@ -1,0 +1,76 @@
+CREATE DATABASE suny_downstate_university_db;
+
+CREATE SCHEMA academic_department;
+
+CREATE TABLE IF NOT EXISTS academic_department.students_info(
+student_id SERIAL PRIMARY KEY,
+first_name VARCHAR(20),
+last_name VARCHAR(20),
+date_of_birth DATE,
+gender VARCHAR(20));
+
+CREATE TABLE IF NOT EXISTS academic_department.lecturers(
+lecturer_id SERIAL PRIMARY KEY,
+first_name VARCHAR(20),
+last_name VARCHAR(20),
+subject VARCHAR(20));
+
+CREATE TABLE IF NOT EXISTS academic_department.courses(
+course_id SERIAL PRIMARY KEY,
+lecturer_id SERIAL REFERENCES academic_department.lecturers(lecturer_id),
+course_name VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS academic_department.enrollments(
+enrollment_id SERIAL PRIMARY KEY,
+student_id SERIAL REFERENCES academic_department.students_info(student_id),
+course_id SERIAL REFERENCES academic_department.courses(course_id));
+
+
+
+CREATE SCHEMA administration;
+
+CREATE TABLE IF NOT EXISTS administration.departments(
+dept_id SERIAL PRIMARY KEY,
+dept_name VARCHAR(20),
+head_lecturer_id SERIAL REFERENCES academic_department.lecturers(lecturer_id)); ---tried lecturer.lecturer_id didnt work kindly expain why next class.
+
+
+INSERT INTO academic_department.students_info(first_name,last_name, date_of_birth, gender)
+VALUES 
+('Jonathan','Kipsang', '8.05.1998', 'male'),
+('Evelyne','omondi', '5.25.1994', 'female'),
+('Evans', 'James', '6.06.1992', 'male'),
+('Claudia', 'Nathan', '3.07.1990', 'female'),
+('collins', 'Richards', '2.15.1999', 'male');
+
+SELECT * FROM academic_department.students_info;
+
+INSERT INTO academic_department.lecturers(first_name,last_name,subject)
+VALUES
+('Dr.Kariuki', 'Wathiongo','HINF5100'),
+('Prof Mshega', 'Patience','HINF3300'),
+('Jonathan', 'Otieno', 'HINF5550');
+
+select * FROM academic_department.lecturers;
+
+INSERT INTO academic_department.courses(lecturer_id,course_name)
+VALUES
+(1, 'health informatics'),
+(2,'epediomiology'),
+(3,'Data science');
+
+INSERT INTO academic_department.enrollments(student_id, course_id)
+values
+(1,1),
+(2,1),
+(3,3);
+
+SELECT *FROM academic_department.enrollments;
+
+INSERT INTO administration.departments(dept_name, head_lecturer_id)
+VALUES 
+('Health Informatics',1),
+('Public health', 2);
+
+select * FROM administration.departments;
